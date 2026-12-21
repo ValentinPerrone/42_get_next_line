@@ -6,7 +6,7 @@
 /*   By: vaperron <vaperron@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/20 17:29:43 by vaperron          #+#    #+#             */
-/*   Updated: 2026/11/23 22:24:47 by vaperron         ###   ########.fr       */
+/*   Updated: 2026/12/21 23:10:00 by vaperron         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,18 +17,23 @@
 
 int main(void) 
 {
-	int fd = open("hola.txt", O_RDONLY);
+	int fd = open(".gnlTester/files/multiple_line_no_nl", O_RDWR);
 	char *line;
+	int i = 0;
+//	char *line1;
 
-	line = get_next_line(fd);
-	printf("l1 %s", line);
-	free(line);
-	line = get_next_line(fd);
-	printf("l2 %s", line);
-	free(line);
-	line = get_next_line(fd);
-	printf("l3 %s", line);
-	free(line);
+//	line1 = "hola";
+	printf("start\n");
+	while (i < 6)
+	{
+		line = get_next_line(fd);
+		if(line == NULL)
+			printf("NULL\n");
+		else
+			printf("%s", line);
+		i++;
+	}
+	printf("finish\n");
 	close(fd);
-	return 0;
+	return (0);
 }

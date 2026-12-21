@@ -6,7 +6,7 @@
 /*   By: vaperron <vaperron@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 17:26:08 by vaperron          #+#    #+#             */
-/*   Updated: 2026/11/23 22:39:36 by vaperron         ###   ########.fr       */
+/*   Updated: 2026/12/21 22:51:50 by vaperron         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,26 +14,29 @@
 
 int	nl_check(char *buf, char *leftover)
 {
-	int	i;
-	int j;
+	int	i[2];
 	int	nl_chk; 
 
-	i = 0;
-	j = 0;
+	ft_bzero(i, 2 * sizeof(int));
 	nl_chk = 0;
-	while (buf[i++])
+	if (!buf)
+		return(1);
+	while (buf[i[0]])
 	{
+		if (buf[i[0]] == '\n')
+			nl_chk = 1;
 		if (nl_chk ==1)
 			break;
-		if (buf[i] == '\n')
-			nl_chk = 1;
+		i[0]++;
 	}
-	while (nl_chk == 1 && buf[i])
+	i[0]++;
+	ft_bzero(leftover, BUFFER_SIZE);
+	while (nl_chk == 1 && buf[i[0]])
 	{
-		leftover[j] = buf[i];
-		buf[i] = '\0';
-		j++;
-		i++;
+		leftover[i[1]] = buf[i[0]];
+		buf[i[0]] = '\0';
+		i[1]++;
+		i[0]++;
 	}
 	if(nl_chk == 1)
 		return(1);
@@ -67,4 +70,18 @@ size_t	ft_strlen(const char *s)
 	while (s[i])
 		i++;
 	return (i);
+}
+
+void	ft_bzero(void *s, size_t n)
+{
+	size_t			i;
+	unsigned char	*c;
+
+	i = 0;
+	c = s;
+	while (i < n)
+	{
+		c[i] = '\0';
+		i++;
+	}
 }
