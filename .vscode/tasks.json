@@ -6,13 +6,15 @@
 			"command": "gcc",
 			"args": [
 				"-g",
-//				"-Wall", 
-//				"-Wextra", 
-//				"-Werror",
+				"-Wall", 
+				"-Wextra", 
+				"-Werror",
+				"-g",
+				"-O0",
 				"${workspaceFolder}/*.c",
 				"-lbsd",
 				"-o",
-				"${workspaceFolder}/program"
+				"${workspaceFolder}/program_gnl"
 			],
 			"group": {
 				"kind": "build",

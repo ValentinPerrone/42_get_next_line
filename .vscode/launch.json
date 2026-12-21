@@ -6,13 +6,12 @@
 	"configurations": [
 		{
 			"name": "CodeGDB Debug",
-			"type": "gdb",
+			"type": "lldb",
 			"request": "launch",
-			"program": "${workspaceFolder}/program",
+			"program": "${workspaceFolder}/program_gnl",
 			"args": [],
 			"cwd": "${workspaceFolder}",
 			"preLaunchTask": "C: build all files with strict flags"
 		}
 	]
 }
-//askdfhnasmfhbadfj
