@@ -6,7 +6,7 @@
 /*   By: vaperron <vaperron@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 17:26:06 by vaperron          #+#    #+#             */
-/*   Updated: 2026/12/21 23:08:52 by vaperron         ###   ########.fr       */
+/*   Updated: 2026/12/22 00:52:04 by vaperron         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,6 @@ char	*get_next_line(int fd)
 
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
-	fs = 0;
 	siz = ft_strlen(leftover);
 	buf = malloc(BUFFER_SIZE + siz + 1);
 	if (!buf)

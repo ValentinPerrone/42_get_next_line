@@ -6,7 +6,7 @@
 /*   By: vaperron <vaperron@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 17:26:08 by vaperron          #+#    #+#             */
-/*   Updated: 2026/12/21 22:51:50 by vaperron         ###   ########.fr       */
+/*   Updated: 2026/12/22 00:46:51 by vaperron         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,14 +21,10 @@ int	nl_check(char *buf, char *leftover)
 	nl_chk = 0;
 	if (!buf)
 		return(1);
-	while (buf[i[0]])
-	{
-		if (buf[i[0]] == '\n')
-			nl_chk = 1;
-		if (nl_chk ==1)
-			break;
+	while (buf[i[0]] && buf[i[0]] !='\n')
 		i[0]++;
-	}
+	if (buf[i[0]] == '\n')
+			nl_chk = 1;
 	i[0]++;
 	ft_bzero(leftover, BUFFER_SIZE);
 	while (nl_chk == 1 && buf[i[0]])
