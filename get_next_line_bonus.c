@@ -6,7 +6,7 @@
 /*   By: vaperron <vaperron@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/13 17:26:06 by vaperron          #+#    #+#             */
-/*   Updated: 2026/12/30 04:21:12 by vaperron         ###   ########.fr       */
+/*   Updated: 2026/12/30 04:30:10 by vaperron         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,8 +64,8 @@ char	*loop1(char *str, int fd, ssize_t fs, char **leftover)
 
 int	nl_check(char *str, char **leftover)
 {
-	int	i[2];
-	char *str_cpy;
+	int		i[2];
+	char	*str_cpy;
 
 	ft_bzero(i, 2 * sizeof(int));
 	if (!str)
@@ -77,7 +77,7 @@ int	nl_check(char *str, char **leftover)
 	if (i[0] > 0 && !*leftover)
 		return (0);
 	if (str_cpy != NULL && *str_cpy == '\n')
-		{
+	{
 		str_cpy++;
 		while (i[1] < i[0])
 		{
@@ -90,7 +90,7 @@ int	nl_check(char *str, char **leftover)
 	return (0);
 }
 
-void leftover_alloc(char **leftover, int i)
+void	leftover_alloc(char **leftover, int i)
 {
 	if (!leftover)
 		return ;
