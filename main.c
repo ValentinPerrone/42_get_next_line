@@ -17,14 +17,12 @@
 
 int main(void) 
 {
-	int fd = open(".gnlTester/files/multiple_line_no_nl", O_RDWR);
+	int fd = open(".gnltester/files/41_with_nl", O_RDWR);
 	char *line;
 	int i = 0;
-//	char *line1;
 
-//	line1 = "hola";
 	printf("start\n");
-	while (i < 6)
+	while (i < 3)
 	{
 		line = get_next_line(fd);
 		if(line == NULL)

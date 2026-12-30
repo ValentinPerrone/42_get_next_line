@@ -14,57 +14,106 @@
 
 char	*get_next_line(int fd)
 {
-	static char	leftover[BUFFER_SIZE + 1];
-	char		*buf;
+	static char	*leftover;
+	char		*str;
 	size_t		siz;
 	ssize_t		fs;
 
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
 	siz = ft_strlen(leftover);
-	buf = malloc(BUFFER_SIZE + siz + 1);
-	if (!buf)
+	str = malloc(BUFFER_SIZE + siz + 1);
+	if (!str)
 		return (NULL);
-	buf[0] = '\0';
+	str[0] = '\0';
 	if (siz != 0)
 	{
-		ft_strlcpy(buf, leftover, (siz + 1));
+		ft_strlcpy(str, leftover, (siz + 1));
 		ft_bzero(leftover, siz + 1);
 	}
-	fs = read(fd, buf + siz, BUFFER_SIZE);
-	if (siz == 0 && fs <= 0)
-	{
-		free(buf);
-		return (NULL);
-	}
-	buf[fs + siz] = '\0';
-	return (loop1(buf, fd, fs, leftover));
+	fs = read(fd, str + siz, BUFFER_SIZE);
+	if (fs <= 0 && siz == 0)
+		return (free (str), NULL);
+	str[fs + siz] = '\0';
+	return (loop1(str, fd, fs, &leftover));
 }
 
-char	*loop1(char *buf, int fd, ssize_t fs, char *leftover)
+char	*loop1(char *str, int fd, ssize_t fs, char **leftover)
 {
 	char	*temp;
 
-	while (nl_check(buf, leftover) != 1 && fs == BUFFER_SIZE)
+	while (nl_check(str, leftover) != 1 && fs == BUFFER_SIZE)
 	{
-		temp = malloc(ft_strlen(buf) + 1);
-		ft_strlcpy(temp, buf, ft_strlen(buf) + 1);
-		free(buf);
-		buf = malloc(ft_strlen(temp) + BUFFER_SIZE + 1);
-		if (!buf)
-		{
-			free(temp);
-			return (NULL);
-		}
-		ft_strlcpy(buf, temp, ft_strlen(temp) + 1);
-		fs = read(fd, &buf[ft_strlen(temp)], BUFFER_SIZE);
-		buf[(ft_strlen(temp) + fs)] = '\0';
+		temp = malloc(ft_strlen(str) + 1);
+		if (!temp)
+			return (free (temp), NULL);
+		ft_strlcpy(temp, str, ft_strlen(str));
+		free(str);
+		str = malloc(ft_strlen(temp) + BUFFER_SIZE + 1);
+		if (!str)
+			return (free (temp), NULL);
+		ft_strlcpy(str, temp, ft_strlen(temp));
+		fs = read(fd, &str[ft_strlen(temp)], BUFFER_SIZE);
+		str[(ft_strlen(temp) + fs)] = '\0';
 		free(temp);
 	}
 	if (fs < 0)
-	{
-		free(buf);
-		return (NULL);
+		return (free (str), NULL);
+	return (str);
+}
+
+int	nl_check(char *str, char **leftover)
+{
+	int	i[2];
+	char *str_cpy;
+
+	ft_bzero(i, 2 * sizeof(int));
+	if (!str)
+		return (1);
+	str_cpy = ft_strchr(str, '\n');
+	while (str_cpy != NULL && str_cpy[i[0]])
+		i[0]++;
+	leftover_alloc(leftover, i[0]);
+	if (i[0] > 0 && !*leftover)
+		return (0);
+	if (str_cpy != NULL && *str_cpy == '\n')
+		{
+		str_cpy++;
+		while (i[1] < i[0])
+		{
+			(*leftover)[i[1]] = str_cpy[i[1]];
+			str[str_cpy - str] = '\0';
+			i[1]++;
+		}
+		return (1);
 	}
-	return (buf);
+	return (0);
+}
+
+void leftover_alloc(char **leftover, int i)
+{
+	if (!leftover)
+		return ;
+	free(*leftover);
+	*leftover = NULL;
+	if (i > 0)
+	{
+		*leftover = malloc(i + 1);
+		if (*leftover)
+			(*leftover)[0] = '\0';
+	}
+}
+
+char	*ft_strchr(const char *s, int c)
+{
+	char	character;
+	char	*s_cpy;
+
+	character = (char)c;
+	s_cpy = (char *)s;
+	while (*s_cpy && *s_cpy != character)
+		s_cpy++;
+	if (*s_cpy == character)
+		return ((char *)s_cpy);
+	return (NULL);
 }
